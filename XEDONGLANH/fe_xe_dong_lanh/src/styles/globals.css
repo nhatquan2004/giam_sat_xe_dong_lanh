@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #0a1f3d #020810;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #020810;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: #0a1f3d;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #020810;
+  color: white;
+}
+
+@layer components {
+  .ocean-card {
+    @apply rounded-xl border bg-ocean-800 transition duration-200;
+    border-color: rgba(0, 180, 255, 0.12);
+  }
+
+  .ocean-card-hover:hover {
+    border-color: rgba(0, 180, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 180, 255, 0.08);
+  }
+
+  .ocean-input {
+    @apply w-full rounded-lg border bg-ocean-800 px-4 py-3 text-white outline-none transition;
+    border-color: rgba(0, 180, 255, 0.2);
+  }
+
+  .ocean-input:focus {
+    border-color: #00b4ff;
+    box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.12);
+  }
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: #071428;
+  font-family: inherit;
+}
+
+.leaflet-tile {
+  filter: brightness(0.43) saturate(0.5) hue-rotate(165deg);
+}
+
+.pulse-live {
+  animation: live-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(0, 180, 255, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(0, 180, 255, 0.55),
+      0 0 28px rgba(0, 180, 255, 0.12);
+  }
+}
